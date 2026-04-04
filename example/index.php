@@ -6,6 +6,7 @@ namespace Rony539\PhpFramework\example;
 use Rony539\PhpFramework\Router;
 
 use Rony539\PhpFramework\Toolkit;
+use Rony539\PhpFramework\Validator as V;
 
 require_once __DIR__."/../vendor/autoload.php";
 
@@ -17,7 +18,20 @@ Router::route(httpMethod: "GET", httpPath: "/ping", handler: function(){
 });
 
 Router::route(httpMethod: "POST", httpPath: "/test", handler: function(){
-	if(!Toolkit::checkBodyForm(requiredKeys: ["id"=>"integer", "username"=>"string"]))return 400;
+	if(!V::checkBodyForm(V::object([
+		"id"=> V::int(),
+		"username"=> V::string(),
+		"roles"=> V::arrayOf(
+			V::string()
+		),
+		"password"=> V::object([
+			"algo"=> V::string(),
+			"hash"=> V::string(),
+		]),
+		"country"=> V::union(V::literal("AU"), V::literal("UK")),
+		"zipcode"=> V::optional(V::int()),
+		]))) return 400;
+
 
 	//Just Imagine there is some logic
 	
