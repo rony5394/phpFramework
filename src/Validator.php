@@ -13,48 +13,31 @@ class Validator {
 
 		return self::checkObjectForm($requiredKeys, $body);
 	}
-	static public function checkObjectForm(array $schema, $data): bool {
-
-		if($schema["primary"] === "literal"){
-			if($data !== $schema["secondary"]) return false;
-			return true;
-		};
-
-		if($schema["primary"] === "union"){
-			return self::checkObjectForm($schema["secondary"], $data) || self::checkObjectForm($schema["teriary"], $data);
-		}
-
-		$type = gettype($data);
-		if(is_object($data)) $data = (array) $data;
-
-		// For the case someone passed {"idk": null} as ["idk"=> null]
-		if($type === "array" && !array_is_list($data)) $type = "object";
-		if($schema["primary"] !== "optional" && $type !== self::normalizeTypes($schema["primary"])) return false;
-
-		switch($type){
-		case "object":
-			foreach($schema["secondary"] as $skey => $svalue){
-				if($svalue["primary"] === "NULL" && @$data[$skey] == null) continue;
-
-				if($svalue["primary"] === "optional"){
-					if(@$data[$skey] === null) continue;
-
-					if(self::checkObjectForm($svalue["secondary"], $data[$skey])) continue;
-					return false;
+	static public function checkObjectForm(array $schema, mixed $data): bool {
+		switch($schema["primary"]){
+			case 'literal':
+				if($data !== $schema["secondary"]) return false;
+				return true;
+			case 'union':
+				return self::checkObjectForm($schema["secondary"], $data) || self::checkObjectForm($schema["teriary"], $data);
+			case 'object':
+				foreach($schema["secondary"] as $skey => $svalue){
+					if(!self::checkObjectForm($svalue, @((array)$data)[$skey])) return false;
 				}
+				return true;
 
-				if(!array_key_exists($skey, $data)) return false;
-				if(!self::checkObjectForm($svalue, $data[$skey])) return false;
-			}
-		break;
-		case "array":
-			foreach($data as $value){
-				if(!self::checkObjectForm($schema["secondary"], $value)) return false;
-			}
-		break;
+			case 'array':
+				foreach($data as $item){
+					if(!self::checkObjectForm($schema["secondary"], $item)) return false;
+				}
+				return true;
+			case 'optional':
+				return gettype($data) == "NULL" || self::checkObjectForm($schema["secondary"], $data);
 		}
 
-		return true;
+		if (gettype($data) === self::normalizeTypes($schema["primary"])) return true;
+
+		return false;
 	}
 
 	static private function normalizeTypes(string $type): string{
