@@ -102,7 +102,7 @@ final class ValidatorTest extends TestCase
 			),
 		]);
 
-		$this->assertTrue(Validator::checkObjectForm($schema, []));
+		$this->assertTrue(Validator::checkObjectForm($schema, json_decode("{}")));
 	}
 
 	// =============================
@@ -238,7 +238,7 @@ final class ValidatorTest extends TestCase
 	public function testEmptyArrayAsObject(): void
 	{
 		$schema = Validator::object([]);
-		$this->assertTrue(Validator::checkObjectForm($schema, []));
+		$this->assertTrue(Validator::checkObjectForm($schema, json_decode("{}")));
 	}
 
 	public function testEmptyArray(): void
@@ -250,7 +250,7 @@ final class ValidatorTest extends TestCase
 	public function testObjectWithExtraKeys(): void
 	{
 		$schema = Validator::object(['name' => Validator::string()]);
-		$data = ['name' => 'John', 'extra' => 'ignore'];
+		$data = json_decode('{"name": "John", "extra": "ignore"}');
 		$this->assertTrue(Validator::checkObjectForm($schema, $data));
 	}
 
@@ -270,5 +270,18 @@ final class ValidatorTest extends TestCase
 		]);
 
 		$this->assertFalse(Validator::checkObjectForm($schema, ['value' => false]));
+	}
+
+	public function testStringToArrayCast(): void {
+		$schema = Validator::object([]);
+
+		$this->assertFalse(Validator::checkObjectForm($schema, "hello"));
+	}
+
+	public function testNumber(): void {
+		$schema = Validator::number();
+
+		$this->assertTrue(Validator::checkObjectForm($schema, 3));
+		$this->assertTrue(Validator::checkObjectForm($schema, 3.14));
 	}
 }

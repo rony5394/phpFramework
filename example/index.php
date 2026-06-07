@@ -34,8 +34,9 @@ Router::route(httpMethod: "POST", httpPath: "/test", handler: function(){
 
 
 	//Just Imagine there is some logic
-	
+
 	return 200;
 });
+
 
 Router::dispatch(requestedHttpMethod: Toolkit::$requestedHttpMethod, requestedHttpPath: Toolkit::$requestedHttpRoute);
