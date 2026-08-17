@@ -3,8 +3,8 @@
 declare(strict_types=1);
 namespace Rony539\PhpFramework\Example;
 
-use OpenSwoole\Http\Request;
 use Rony539\PhpFramework\Router;
+use Rony539\PhpFramework\Toolkit;
 
 require_once __DIR__ . "/../vendor/autoload.php";
 
@@ -13,9 +13,9 @@ Router::route(httpMethod: "GET", httpPath: "/ping", handler: function() {
 	return 200;
 });
 
-Router::route(httpMethod: "GET", httpPath: "/whoami", handler: function(Request $request){
+Router::route(httpMethod: "GET", httpPath: "/whoami", handler: function(Toolkit $toolkit){
 	echo "You are: " .
-	$request->server["remote_addr"]
+	$toolkit->remoteAddr
 	. "\n";
 	return 200;
 });

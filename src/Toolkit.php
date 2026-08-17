@@ -2,49 +2,68 @@
 
 namespace Rony539\PhpFramework;
 
+use OpenSwoole\Http\Request;
+use OpenSwoole\Http\Response;
+
 class Toolkit{
-	// I like this syntax :D
-	static public string $requestedHttpMethod;
-	static public string $requestedHttpRoute;
 
-	static public ?object $requestJsonBodyParsed;
+	public string $requestedHttpMethod;
+	public string $requestedHttpRoute;
+	public string $remoteAddr;
+	public string $remotePort;
+	public ?object $requestJsonBodyParsed;
+	private Response $response;
 
-	static function init(): void {
-		self::$requestedHttpRoute = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-		self::$requestedHttpMethod = $_SERVER['REQUEST_METHOD'];
-
-		$body = json_decode(file_get_contents("php://input"));
-
-		self::$requestJsonBodyParsed = isset($body) ? $body : null;
+	function __construct(Request $request, Response $response)
+	{
+		$this->requestedHttpRoute = $request->server["request_uri"];
+		$this->requestedHttpMethod = $request->getMethod();
+		$this->remoteAddr = $request->server["remote_addr"];
+		$this->remotePort = $request->server["remote_port"];
+		$this->requestJsonBodyParsed = json_decode($request->getContent());
+		$this->response = $response;
 	}
 
-	static function checkBodyForm(array | object $requiredKeys): bool {
-		$body = [];
-		if(isset($_REQUEST))$body = $_REQUEST;
-		if(isset(self::$requestJsonBodyParsed))$body = self::$requestJsonBodyParsed;
-
-		return self::checkObjectForm($requiredKeys, $body);
+	public function setHeader(string $key, string $value): void{
+		$this->response->header($key, $value);
 	}
 
-	static function checkObjectForm(array | object $requiredKeys, array | object $data): bool {
-		$requiredKeys = (array) $requiredKeys;
-		$data = (array) $data;
-
-		foreach ($requiredKeys as $requiredKey => $requiredType) {
-
-			if(!isset($data[$requiredKey]))return false;
-
-			if(is_array($data[$requiredKey])){
-				if(!self::checkObjectForm($requiredType, $data[$requiredKey])) return false;
-				continue;
-			}
-
-				if(str_starts_with($requiredType, "!")){
-					if(gettype($data[$requiredKey]) == substr($requiredType,1)) return false;
-				}
-				elseif(gettype($data[$requiredKey]) != $requiredType) return false;
-		}
-		return true;
-	}
-
+/* 	static function init(): void { */
+/* 		self::$requestedHttpRoute = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH); */
+/* 		self::$requestedHttpMethod = $_SERVER['REQUEST_METHOD']; */
+/**/
+/* 		$body = json_decode(file_get_contents("php://input")); */
+/**/
+/* 		self::$requestJsonBodyParsed = isset($body) ? $body : null; */
+/* 	} */
+/**/
+/* 	public function checkBodyForm(array | object $requiredKeys): bool { */
+/* 		$body = []; */
+/* 		if(isset($_REQUEST))$body = $_REQUEST; */
+/* 		if(isset(self::$requestJsonBodyParsed))$body = self::$requestJsonBodyParsed; */
+/**/
+/* 		return self::checkObjectForm($requiredKeys, $body); */
+/* 	} */
+/**/
+/* 	static function checkObjectForm(array | object $requiredKeys, array | object $data): bool { */
+/* 		$requiredKeys = (array) $requiredKeys; */
+/* 		$data = (array) $data; */
+/**/
+/* 		foreach ($requiredKeys as $requiredKey => $requiredType) { */
+/**/
+/* 			if(!isset($data[$requiredKey]))return false; */
+/**/
+/* 			if(is_array($data[$requiredKey])){ */
+/* 				if(!self::checkObjectForm($requiredType, $data[$requiredKey])) return false; */
+/* 				continue; */
+/* 			} */
+/**/
+/* 				if(str_starts_with($requiredType, "!")){ */
+/* 					if(gettype($data[$requiredKey]) == substr($requiredType,1)) return false; */
+/* 				} */
+/* 				elseif(gettype($data[$requiredKey]) != $requiredType) return false; */
+/* 		} */
+/* 		return true; */
+/* 	} */
+/**/
 }

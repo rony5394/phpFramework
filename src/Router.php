@@ -7,14 +7,14 @@ use OpenSwoole\Http\Request;
 use OpenSwoole\Http\Response;
 
 class Router {
-	/** @var array<string, array<string, array{"handler": callable(Request): int, "middlewares": string[]}>> */
+	/** @var array<string, array<string, array{"handler": callable(Toolkit): int, "middlewares": string[]}>> */
 	static protected array $routes = [];
 	/** @var array<string, callable> */
 	static protected $middlewares = [];
 
 	/** 
 	 * @param string[] $middlewares
-	 * @param callable(Request): int $handler
+	 * @param callable(Toolkit): int $handler
 	 */
 	static public function route(string $httpMethod, string $httpPath, callable $handler, array $middlewares = []): void {
 		self::$routes[$httpPath][$httpMethod] = [
@@ -56,6 +56,8 @@ class Router {
 
 		ob_start();
 
+		$toolkit = new Toolkit($request, $response);
+
 		$requestedMiddlewares = self::$routes[$requestedUri][$requestedMethod]["middlewares"];
 		foreach($requestedMiddlewares as $requestedMiddlewareName){
 			if(!isset(self::$middlewares[$requestedMiddlewareName])){
@@ -88,7 +90,7 @@ class Router {
 			}
 		};
 
-		$responseCode = self::$routes[$requestedUri][$requestedMethod]["handler"]($request);
+		$responseCode = self::$routes[$requestedUri][$requestedMethod]["handler"]($toolkit);
 
 		// This is here for the case when user returns something else that int.
 		if(gettype($responseCode) != "integer"){
