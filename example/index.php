@@ -25,4 +25,21 @@ Router::route(httpMethod: "GET", httpPath: "/wrong", handler: function() {
 	// Notice the missing return.
 });
 
+Router::route(httpMethod: "GET", httpPath: "/cookie", handler: function(Toolkit $toolkit) {
+	if(!$cookies = $toolkit->cookie){
+		echo "Not a single cookie found.";
+		$toolkit->setCookie(key: "csrf", value: uniqid(), expire: time() + 300);
+		return 200;
+	}
+
+	$output = "Found following cookies\n";
+	foreach($cookies as $name => $value){
+		$output .= "$name = $value";
+	}
+
+	echo $output;
+
+	return 200;
+});
+
 Router::server(ip: "127.0.0.1", port: 6969);

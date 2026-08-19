@@ -12,6 +12,8 @@ class Toolkit{
 	public string $remoteAddr;
 	public string $remotePort;
 	public ?object $requestJsonBodyParsed;
+	/** @var array<string, string> $cookie */
+	public ?array $cookie;
 	private Response $response;
 
 	function __construct(Request $request, Response $response)
@@ -22,10 +24,15 @@ class Toolkit{
 		$this->remotePort = $request->server["remote_port"];
 		$this->requestJsonBodyParsed = json_decode($request->getContent());
 		$this->response = $response;
+		$this->cookie = $request->cookie;
 	}
 
 	public function setHeader(string $key, string $value): void{
 		$this->response->header($key, $value);
+	}
+	
+	public function setCookie(string $key, string $value = "", int $expire = 0, bool $secure = true, bool $onlyForRequests = false, string $ss = ""): void{
+		$this->response->cookie(key: $key, value: $value, expire: $expire, path: "", domain: "", secure: $secure, httpOnly: $onlyForRequests, sameSite: $ss, priority: "");
 	}
 
 /* 	static function init(): void { */
