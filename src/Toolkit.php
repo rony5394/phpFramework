@@ -12,8 +12,10 @@ class Toolkit{
 	public string $remoteAddr;
 	public string $remotePort;
 	public ?object $requestJsonBodyParsed;
+	/** @var array<string, string> $requestHeaders */
+	public array $requestHeaders;
 	/** @var array<string, string> $cookie */
-	public ?array $cookie;
+	public ?array $requestCookie;
 	private Response $response;
 
 	function __construct(Request $request, Response $response)
@@ -23,8 +25,9 @@ class Toolkit{
 		$this->remoteAddr = $request->server["remote_addr"];
 		$this->remotePort = $request->server["remote_port"];
 		$this->requestJsonBodyParsed = json_decode($request->getContent());
+		$this->requestCookie = $request->cookie;
+		$this->requestHeaders = $request->header;
 		$this->response = $response;
-		$this->cookie = $request->cookie;
 	}
 
 	public function setHeader(string $key, string $value): void{

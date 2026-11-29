@@ -26,7 +26,7 @@ Router::route(httpMethod: "GET", httpPath: "/wrong", handler: function() {
 });
 
 Router::route(httpMethod: "GET", httpPath: "/cookie", handler: function(Toolkit $toolkit) {
-	if(!$cookies = $toolkit->cookie){
+	if(!$cookies = $toolkit->requestCookie){
 		echo "Not a single cookie found.";
 		$toolkit->setCookie(key: "csrf", value: uniqid(), expire: time() + 300);
 		return 200;
