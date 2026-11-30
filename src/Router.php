@@ -114,7 +114,7 @@ class Router {
 		$response->end($output);
 	}
 
-	static public function server(string $ip, int $port){
+	static public function server(string $ip, int $port, array $settings){
 		/* if(!extension_loaded("openswoole")) */
 		/* 	throw new Error("Openswoole extension is not loaded and required for calling Router::server if you want to use normal http router call Router::dispatch."); */
 
@@ -124,6 +124,7 @@ class Router {
 			new Router()->dispatch($request, $response);
 		});
 
+		$server->set($settings);
 		$server->start();
 	}
 }
