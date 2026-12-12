@@ -16,6 +16,9 @@ class Toolkit{
 	public array $requestHeaders;
 	/** @var array<string, string> $cookie */
 	public ?array $requestCookie;
+	public ?array $queryParameters;
+	//TODO: find a better name
+	public ?array $post;
 	private Response $response;
 
 	function __construct(Request $request, Response $response)
@@ -27,6 +30,8 @@ class Toolkit{
 		$this->requestJsonBodyParsed = json_decode($request->getContent());
 		$this->requestCookie = $request->cookie;
 		$this->requestHeaders = $request->header;
+		$this->queryParameters = $request->get;
+		$this->post = $request->post;
 		$this->response = $response;
 	}
 
