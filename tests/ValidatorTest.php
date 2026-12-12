@@ -97,7 +97,7 @@ final class ValidatorTest extends TestCase
 	{
 		$schema = Validator::object([
 			'value' => Validator::union(
-				Validator::optional(Validator::int()),
+				Validator::nullable(Validator::int()),
 				Validator::string()
 			),
 		]);
@@ -111,7 +111,7 @@ final class ValidatorTest extends TestCase
 	public function testOptionalPresent(): void
 	{
 		$schema = Validator::object([
-			'name' => Validator::optional(Validator::string()),
+			'name' => Validator::nullable(Validator::string()),
 		]);
 		$this->assertTrue(Validator::checkObjectForm($schema, ['name' => 'John']));
 	}
@@ -119,7 +119,7 @@ final class ValidatorTest extends TestCase
 	public function testOptionalNull(): void
 	{
 		$schema = Validator::object([
-			'name' => Validator::optional(Validator::string()),
+			'name' => Validator::nullable(Validator::string()),
 		]);
 		$this->assertTrue(Validator::checkObjectForm($schema, ['name' => null]));
 	}
@@ -127,7 +127,7 @@ final class ValidatorTest extends TestCase
 	public function testOptionalMissing(): void
 	{
 		$schema = Validator::object([
-			'name' => Validator::optional(Validator::string()),
+			'name' => Validator::nullable(Validator::string()),
 		]);
 		$this->assertTrue(Validator::checkObjectForm($schema, json_decode("{}")));
 	}
@@ -135,7 +135,7 @@ final class ValidatorTest extends TestCase
 	public function testOptionalWrongType(): void
 	{
 		$schema = Validator::object([
-			'name' => Validator::optional(Validator::string()),
+			'name' => Validator::nullable(Validator::string()),
 		]);
 		$this->assertFalse(Validator::checkObjectForm($schema, ['name' => 123]));
 	}
@@ -144,7 +144,7 @@ final class ValidatorTest extends TestCase
 	public function testOptionalFalseValue(): void
 	{
 		$schema = Validator::object([
-			'flag' => Validator::optional(['primary' => 'boolean']),
+			'flag' => Validator::nullable(['primary' => 'boolean']),
 		]);
 
 		$this->assertTrue(Validator::checkObjectForm($schema, ['flag' => false]));
@@ -153,7 +153,7 @@ final class ValidatorTest extends TestCase
 	public function testOptionalZeroValue(): void
 	{
 		$schema = Validator::object([
-			'count' => Validator::optional(Validator::int()),
+			'count' => Validator::nullable(Validator::int()),
 		]);
 
 		$this->assertTrue(Validator::checkObjectForm($schema, ['count' => 0]));

@@ -53,7 +53,7 @@ Router::route(httpMethod: "POST", httpPath: "/test", handler: function(){
 			"hash"=> V::string(),
 		]),
 		"country"=> V::union(V::literal("AU"), V::literal("UK")),
-		"zipcode"=> V::optional(V::int()),
+		"zipcode"=> V::nullable(V::int()),
 		]))) return 400;
 
 

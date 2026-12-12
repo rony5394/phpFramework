@@ -74,5 +74,5 @@ class Validator {
 	static public function arrayOf(array $array): array{return ["primary"=>"array", "secondary"=>$array];} 
 	static public function literal(int | float | string | bool $literal): array{return ["primary"=> "literal", "secondary"=> $literal];}
 	static public function union(array $left, array $right): array{return ["primary"=>"union", "secondary"=>$left, "teriary"=>$right];}
-	static public function optional(array $type): array{return ["primary"=>"optional", "secondary"=>$type];}
+	static public function nullable(array $type): array{return ["primary"=>"optional", "secondary"=>$type];}
 }

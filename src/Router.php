@@ -33,7 +33,7 @@ class Router {
 		self::$middlewares[$name] = $handler;
 	}
 
-	public function dispatch(Request $request, Response $response):void {
+	static public function dispatch(Request $request, Response $response):void {
 		$requestedUri = $request->server["request_uri"];
 		$requestedMethod = $request->getMethod();
 
@@ -131,7 +131,7 @@ class Router {
 		$server = new HttpServer($ip, $port, sockType: Constant::TCP | $additionalFlags);
 		$server->on("Request", function (Request $request, Response $response)
 		{
-			new Router()->dispatch($request, $response);
+			Router::dispatch($request, $response);
 		});
 
 		$server->set($settings);
