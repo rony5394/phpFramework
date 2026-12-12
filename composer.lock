@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba3fd1b5018cf5aa111eb992d9d4acb7",
+    "content-hash": "5c931ba6625deb96067292d750db8b51",
     "packages": [
         {
             "name": "openswoole/core",
@@ -75,7 +75,8 @@
                 "pull-request": "https://github.com/openswoole/openswoole/pulls",
                 "source": "https://github.com/openswoole/openswoole"
             },
-            "time": "2026-11-20T14:56:20+00:00"
+            "time": "2026-11-20T14:56:20+00:00",
+            "published-time": "2026-11-20T15:35:11+00:00"
         },
         {
             "name": "openswoole/ide-helper",
@@ -114,7 +115,8 @@
                 "issues": "https://github.com/openswoole/ide-helper/issues",
                 "source": "https://github.com/openswoole/ide-helper/tree/26.11.1"
             },
-            "time": "2026-11-20T14:56:18+00:00"
+            "time": "2026-11-20T14:56:18+00:00",
+            "published-time": "2026-11-20T15:35:42+00:00"
         },
         {
             "name": "psr/http-message",
@@ -4836,5 +4838,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

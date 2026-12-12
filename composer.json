@@ -15,7 +15,7 @@
         "phpstan/phpstan": "^2.2"
     },
     "require": {
-        "openswoole/ide-helper": "^26.2",
-        "openswoole/core": "^26.2"
+        "openswoole/ide-helper": "^26.11",
+        "openswoole/core": "^26.11"
     }
 }

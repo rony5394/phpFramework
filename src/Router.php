@@ -2,9 +2,11 @@
 
 namespace Rony539\PhpFramework;
 
+use Error;
 use OpenSwoole\Http\Server as HttpServer;
 use OpenSwoole\Http\Request;
 use OpenSwoole\Http\Response;
+use OpenSwoole\Constant;
 
 class Router {
 	/** @var array<string, array<string, array{"handler": callable(Toolkit): int, "middlewares": string[]}>> */
@@ -118,7 +120,15 @@ class Router {
 		/* if(!extension_loaded("openswoole")) */
 		/* 	throw new Error("Openswoole extension is not loaded and required for calling Router::server if you want to use normal http router call Router::dispatch."); */
 
-		$server = new HttpServer($ip, $port);
+
+		$additionalFlags = 0;
+		if(isset($settings["ssl_cert_file"])){
+			if(Constant::SSL === null)
+				throw new Error("SSL insn't supported on this runtime. Try recompiling openswoole with --enable-openssl.");
+			$additionalFlags |= Constant::SSL;
+		}
+
+		$server = new HttpServer($ip, $port, sockType: Constant::TCP | $additionalFlags);
 		$server->on("Request", function (Request $request, Response $response)
 		{
 			new Router()->dispatch($request, $response);

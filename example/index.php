@@ -42,4 +42,9 @@ Router::route(httpMethod: "GET", httpPath: "/cookie", handler: function(Toolkit 
 	return 200;
 });
 
-Router::server(ip: "127.0.0.1", port: 6969);
+Router::server(ip: "127.0.0.1", port: 6969, settings: []);
+/* You can enable ssl by:
+ Router::server(ip: "127.0.0.1", port: 6969, settings: [
+ 	"ssl_cert_file"=> "/path/to/cert.pem",
+ 	"ssl_key_file"=> "/path/to/key.pem"
+ ]); */
