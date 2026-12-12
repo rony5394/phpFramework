@@ -1,10 +1,10 @@
 <?php
-
 declare(strict_types=1);
 namespace Rony539\PhpFramework\Example;
 
 use Rony539\PhpFramework\Router;
 use Rony539\PhpFramework\Toolkit;
+use Rony539\PhpFramework\Validator as V;
 
 require_once __DIR__ . "/../vendor/autoload.php";
 
@@ -38,7 +38,26 @@ Router::route(httpMethod: "GET", httpPath: "/cookie", handler: function(Toolkit 
 	}
 
 	echo $output;
+});
 
+
+Router::route(httpMethod: "POST", httpPath: "/test", handler: function(){
+	if(!V::checkBodyForm(V::object([
+		"id"=> V::int(),
+		"username"=> V::string(),
+		"roles"=> V::arrayOf(
+			V::string()
+		),
+		"password"=> V::object([
+			"algo"=> V::string(),
+			"hash"=> V::string(),
+		]),
+		"country"=> V::union(V::literal("AU"), V::literal("UK")),
+		"zipcode"=> V::optional(V::int()),
+		]))) return 400;
+
+
+	//Just Imagine there is some logic
 	return 200;
 });
 
@@ -46,5 +65,5 @@ Router::server(ip: "127.0.0.1", port: 6969, settings: []);
 /* You can enable ssl by:
  Router::server(ip: "127.0.0.1", port: 6969, settings: [
  	"ssl_cert_file"=> "/path/to/cert.pem",
- 	"ssl_key_file"=> "/path/to/key.pem"
- ]); */
+	"ssl_key_file"=> "/path/to/key.pem"]);
+*/
