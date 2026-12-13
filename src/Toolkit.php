@@ -52,7 +52,9 @@ class Toolkit{
 				return false;
 			}
 
-			$requestOrigin = $this->requestHeaders["Origin"];
+			$requestOrigin = $this->requestHeaders["origin"];
+			if($requestOrigin === null)
+				return false;
 			$requestOriginParsed = parse_url($requestOrigin);
 			foreach($this::$allowedCrossSiteHosts as $host){
 				$hostParsed = parse_url($host);
