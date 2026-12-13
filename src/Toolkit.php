@@ -5,6 +5,12 @@ namespace Rony539\PhpFramework;
 use OpenSwoole\Http\Request;
 use OpenSwoole\Http\Response;
 
+enum CrfsProtectionMode
+{
+	case OriginHeader;
+}
+
+
 class Toolkit{
 
 	public string $requestedHttpMethod;
@@ -20,6 +26,9 @@ class Toolkit{
 	//TODO: find a better name
 	public ?array $post;
 	private Response $response;
+	/** @var string[] $allowedCrossSiteHosts */
+	//TODO better docs for this
+	static public array $allowedCrossSiteHosts;
 
 	function __construct(Request $request, Response $response)
 	{
@@ -33,6 +42,38 @@ class Toolkit{
 		$this->queryParameters = $request->get;
 		$this->post = $request->post;
 		$this->response = $response;
+	}
+
+	public function isntCRFS(CrfsProtectionMode $protMode): bool{
+		switch ($protMode){
+		case CrfsProtectionMode::OriginHeader:
+			if(in_array($this->requestedHttpMethod, ["GET", "HEAD", "OPTIONS"])){
+				//TODO: log warn invalid method to expect Origin header
+				return false;
+			}
+
+			$requestOrigin = $this->requestHeaders["Origin"];
+			$requestOriginParsed = parse_url($requestOrigin);
+			foreach($this::$allowedCrossSiteHosts as $host){
+				$hostParsed = parse_url($host);
+				if(isset($hostParsed["scheme"]) && $hostParsed["scheme"] != $requestOriginParsed["scheme"])
+					continue;
+				if(isset($hostParsed["port"]) && $hostParsed["port"] != $requestOriginParsed["port"])
+					continue;
+				if(isset($hostParsed["host"]) && $hostParsed["host"] != $requestOriginParsed["host"])
+					continue;
+
+				if(!isset($hostParsed["host"])){
+					// TODO: add warn log for invalid allowed host entry
+					continue;
+				}
+
+				return true;
+			}
+			return false;
+		}
+
+		return false;
 	}
 
 	public function setHeader(string $key, string $value): void{
